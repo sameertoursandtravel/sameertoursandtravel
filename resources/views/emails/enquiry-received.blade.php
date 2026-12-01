@@ -1,23 +1,18 @@
-@component('mail::message')
-# New Website Enquiry
+<x-mail::message>
+# New website enquiry
 
-A new enquiry has been submitted on sameertoursandtravel.com.
+**Name:** {{ $enquiry->full_name }}  
+**Phone:** {{ $enquiry->phone }}  
+**Email:** {{ $enquiry->email }}  
+**Country:** {{ $enquiry->country_interested ?: 'Not specified' }}  
+**Position:** {{ $enquiry->position_interested ?: 'Not specified' }}  
+**Resume:** {{ $enquiry->resume_original_name ?: 'Not attached' }}
 
-| Field | Detail |
-|---|---|
-| Name | {{ $enquiry->full_name }} |
-| Phone | {{ $enquiry->phone }} |
-| Email | {{ $enquiry->email }} |
-| Country Interested | {{ $enquiry->country_interested ?: '—' }} |
-| Position Interested | {{ $enquiry->position_interested ?: '—' }} |
+@if ($enquiry->message)
+**Message**
 
-**Message:**
-{{ $enquiry->message ?: 'No message provided.' }}
-
-@if($enquiry->resume_path)
-A resume was attached to this enquiry (see storage/app/private/{{ $enquiry->resume_path }}).
+{{ $enquiry->message }}
 @endif
 
-Thanks,<br>
-Sameer Tours & Travels Website
-@endcomponent
+Received {{ $enquiry->created_at?->timezone(config('app.timezone'))->format('j M Y, g:i A') }}. Reply to this email to respond to the candidate directly.
+</x-mail::message>

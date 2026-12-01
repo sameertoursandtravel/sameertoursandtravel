@@ -1,66 +1,47 @@
-<x-layouts.app>
-    <x-slot:title>Contact Us | Sameer Tours & Travels</x-slot:title>
-    <x-slot:description>Contact Sameer Tours & Travels in Statue, Trivandrum, Kerala. Call, WhatsApp or send an enquiry to begin your overseas registration.</x-slot:description>
+@php $site = config('site'); $mapQ = urlencode($site['map_query']); @endphp
+<x-layouts.app title="Contact Us" description="Contact Sameer Tours & Travels, Statue, Trivandrum, Kerala. Call +91 79076 54764 or send an enquiry. RA Licence No. {{ $site['ra_licence'] }}.">
+    <x-page-hero eyebrow="Contact Us" title="Let's talk about your next step" lead="Call, message or visit us. Or send an enquiry below with your resume and we will get back to you." />
 
-    <section class="bg-[--color-navy-950] py-20 lg:py-24">
-        <div class="mx-auto max-w-4xl px-5 lg:px-8 text-center">
-            <span class="eyebrow text-[--color-gold-400]">Get In Touch</span>
-            <h1 class="font-display font-extrabold text-white text-[34px] sm:text-[44px] leading-tight mt-4">Let's talk about your journey</h1>
+    <section class="section bg-grey-100">
+        <div class="wrap grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+            <div class="space-y-5">
+                <div class="card p-7">
+                    <h2 class="font-display text-[1.2rem] font-bold">Our office</h2>
+                    <ul class="mt-5 space-y-5 text-[0.93rem] text-ink-700">
+                        <li class="flex gap-3.5"><span class="icon-disc shrink-0"><x-icon name="map-pin" class="size-5" /></span><span>{{ $site['address']['line'] }}<br>{{ $site['address']['locality'] }}, {{ $site['address']['region'] }}, {{ $site['address']['country'] }}</span></li>
+                        @foreach ($site['phones'] as $p)
+                            <li class="flex gap-3.5"><span class="icon-disc shrink-0"><x-icon name="phone" class="size-5" /></span><a href="tel:{{ $p['tel'] }}" class="self-center font-semibold hover:text-gold-600">{{ $p['display'] }}</a></li>
+                        @endforeach
+                        <li class="flex gap-3.5"><span class="icon-disc shrink-0"><x-icon name="mail" class="size-5" /></span><span class="self-center"><a href="mailto:{{ $site['emails']['general'] }}" class="font-semibold hover:text-gold-600">{{ $site['emails']['general'] }}</a><br><a href="mailto:{{ $site['emails']['careers'] }}" class="hover:text-gold-600">{{ $site['emails']['careers'] }}</a></span></li>
+                        <li class="flex gap-3.5"><span class="icon-disc shrink-0"><x-icon name="clock" class="size-5" /></span><span>@foreach ($site['hours'] as $h)<span class="block"><strong>{{ $h['days'] }}:</strong> {{ $h['time'] }}</span>@endforeach</span></li>
+                    </ul>
+                    <p class="mt-6 border-t border-dashed border-grey-300 pt-4 text-[0.8rem] text-ink-500">RA Licence No. <span class="font-mono">{{ $site['ra_licence'] }}</span></p>
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+                    <a href="{{ $site['whatsapp_channel'] }}" target="_blank" rel="noopener" class="btn btn-wa"><x-icon name="whatsapp" class="size-5" /> Join WhatsApp Channel</a>
+                    @if ($site['whatsapp_chat'])
+                        <a href="https://wa.me/{{ $site['whatsapp_chat'] }}" target="_blank" rel="noopener" class="btn btn-outline"><x-icon name="whatsapp" class="size-5 text-wa" /> Chat on WhatsApp</a>
+                    @endif
+                    <a href="tel:{{ $site['phones'][0]['tel'] }}" class="btn btn-navy"><x-icon name="phone" class="size-4" /> Call now</a>
+                </div>
+            </div>
+
+            <div class="card p-7 sm:p-9">
+                <h2 class="font-display text-[1.4rem] font-bold text-navy-900">Send an enquiry</h2>
+                <p class="mb-6 mt-1.5 text-[0.9rem] text-ink-600">Fields marked * are required. Attaching a resume is optional.</p>
+                <livewire:enquiry-form :vacancy-id="request()->integer('vacancy') ?: null" />
+            </div>
         </div>
     </section>
 
-    <section class="py-20 lg:py-24 bg-white">
-        <div class="mx-auto max-w-7xl px-5 lg:px-8 grid lg:grid-cols-5 gap-12">
-
-            <div class="lg:col-span-2 space-y-8">
-                <div>
-                    <span class="eyebrow">Office</span>
-                    <h2 class="font-display font-bold text-[--color-navy-900] text-[20px] mt-2 mb-1">Sameer Tours &amp; Travels</h2>
-                    <p class="text-[--color-ink-600] text-[14.5px]">Statue, Trivandrum, Kerala, India</p>
-                </div>
-
-                <ul class="space-y-4">
-                    <li class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-full bg-[--color-grey-100] flex items-center justify-center shrink-0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B1E3D" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                        <div>
-                            <a href="tel:+917907654764" class="block text-[14.5px] font-medium text-[--color-ink-900]">+91 79076 54764</a>
-                            <a href="tel:+917356364780" class="block text-[14.5px] font-medium text-[--color-ink-900]">+91 73563 64780</a>
-                        </div>
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-full bg-[--color-grey-100] flex items-center justify-center shrink-0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B1E3D" stroke-width="1.8"><path d="M4 4h16v16H4V4z" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 6l8 7 8-7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                        <div>
-                            <a href="mailto:info@sameertoursandtravel.com" class="block text-[14.5px] font-medium text-[--color-ink-900]">info@sameertoursandtravel.com</a>
-                            <a href="mailto:career@sameertoursandtravel.com" class="block text-[14.5px] font-medium text-[--color-ink-900]">career@sameertoursandtravel.com</a>
-                        </div>
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-full bg-[--color-grey-100] flex items-center justify-center shrink-0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B1E3D" stroke-width="1.8"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                        <div>
-                            <p class="text-[14.5px] font-medium text-[--color-ink-900]">Mon &ndash; Sat, 9:30 AM &ndash; 6:30 PM</p>
-                            <p class="text-[13px] text-[--color-ink-400]">Sunday: Closed</p>
-                        </div>
-                    </li>
-                </ul>
-
-                <a href="https://whatsapp.com/channel/0029VbBhfPx47XeJhhDYV026" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full bg-[#25D366] text-white text-[13.5px] font-semibold px-5 py-3 hover:opacity-90 transition">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A8.86 8.86 0 0012.05 4c-4.9 0-8.9 4-8.9 8.9 0 1.57.4 3.1 1.18 4.45L3 21l3.77-1.29a8.9 8.9 0 005.28 1.7h.01c4.9 0 8.9-4 8.9-8.9 0-2.38-.93-4.6-2.36-6.19Z"/></svg>
-                    Chat on WhatsApp
-                </a>
-
-                <div class="rounded-xl overflow-hidden border border-[--color-grey-200] aspect-video">
-                    <iframe
-                        title="Sameer Tours & Travels office location — Statue, Trivandrum"
-                        src="https://www.google.com/maps?q=Statue,+Thiruvananthapuram,+Kerala&output=embed"
-                        class="w-full h-full" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                </div>
-
-                <p class="font-mono-tag text-[11.5px] text-[--color-ink-400]">RA LICENCE NO. 4008/RAJ/PER/1000+/3/6216/2003</p>
+    <section class="bg-white">
+        <div class="wrap py-14">
+            <h2 class="font-display text-[1.4rem] font-bold text-navy-900">Find us</h2>
+            <div class="mt-6 overflow-hidden rounded-2xl border border-grey-200 shadow-card">
+                <iframe title="Map showing the Sameer Tours &amp; Travels office near Statue, Trivandrum" src="https://www.google.com/maps?q={{ $mapQ }}&output=embed" class="h-[22rem] w-full" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
             </div>
-
-            <div class="lg:col-span-3">
-                <livewire:enquiry-form :vacancy-id="request()->integer('vacancy') ?: null" />
-            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query={{ $mapQ }}" target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-2 text-[0.9rem] font-semibold text-navy-900 hover:text-gold-600">Open in Google Maps <x-icon name="arrow-right" class="size-4" /></a>
         </div>
     </section>
 </x-layouts.app>

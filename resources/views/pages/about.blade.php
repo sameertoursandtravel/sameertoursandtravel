@@ -1,75 +1,70 @@
-<x-layouts.app>
-    <x-slot:title>About Us | Sameer Tours & Travels</x-slot:title>
-    <x-slot:description>Learn about Sameer Tours & Travels &mdash; a Kerala-based, licensed overseas recruitment consultancy built on transparency, ethics and candidate-first support.</x-slot:description>
+@php $site = config('site'); @endphp
+<x-layouts.app title="About Us" description="Sameer Tours & Travels is a licensed overseas recruitment consultancy in Trivandrum, Kerala. RA Licence No. {{ $site['ra_licence'] }}.">
+    <x-page-hero eyebrow="About Us" title="A licensed recruitment partner, based in Kerala" lead="We help skilled workers from Kerala and across India find genuine overseas opportunities, and guide them through every document and every step." image="images/scene-kerala.svg" />
 
-    <section class="bg-[--color-navy-950] py-20 lg:py-24">
-        <div class="mx-auto max-w-4xl px-5 lg:px-8 text-center">
-            <span class="eyebrow text-[--color-gold-400]">About Sameer Tours &amp; Travels</span>
-            <h1 class="font-display font-extrabold text-white text-[34px] sm:text-[44px] leading-tight mt-4">
-                Overseas recruitment,<br>handled the right way
-            </h1>
+    <section class="section bg-white">
+        <div class="wrap grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+            <div>
+                <p class="eyebrow">Who we are</p>
+                <h2 class="h-section mt-3">Overseas recruitment, done properly</h2>
+                <div class="mt-6 space-y-4 text-[1rem] leading-relaxed text-ink-600">
+                    <p>Sameer Tours &amp; Travels is an overseas recruitment and travel consultancy located at Statue, Trivandrum. We connect job seekers with employers abroad, currently in Israel and Armenia, and support them with the documentation, interview preparation, visa guidance and travel arrangements that a move abroad requires.</p>
+                    <p>Many of the problems candidates face come from unclear information and unlicensed agents. We aim to be the opposite: clear about requirements, open about process and honest about what we can and cannot promise.</p>
+                    <p>We do not guarantee jobs, visas or salaries. Selection depends on the employer, and visas are decided by the authorities. What we do guarantee is professional guidance and careful handling of your documents.</p>
+                </div>
+            </div>
+
+            <aside class="rounded-2xl border border-gold-500/40 bg-gold-50 p-8">
+                <div class="flex size-12 items-center justify-center rounded-full bg-navy-900 text-gold-400"><x-icon name="certificate" class="size-6" /></div>
+                <p class="mt-5 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-gold-600">Recruitment Agency Licence</p>
+                <p class="mt-2 break-all font-display text-[1.35rem] font-extrabold text-navy-900">{{ $site['ra_licence'] }}</p>
+                <p class="mt-4 text-[0.88rem] leading-relaxed text-ink-700">We display our licence number openly. You can verify any recruiting agent on the Government of India eMigrate portal before paying or handing over documents.</p>
+            </aside>
         </div>
     </section>
 
-    <section class="py-20 lg:py-24 bg-white">
-        <div class="mx-auto max-w-4xl px-5 lg:px-8 space-y-6 text-[--color-ink-600] text-[15.5px] leading-relaxed">
-            <p>Sameer Tours &amp; Travels is a Kerala-based overseas recruitment and travel consultancy dedicated to connecting skilled professionals with international career opportunities. Operating out of Statue, Trivandrum, we provide end-to-end recruitment solutions &mdash; from candidate registration through to departure &mdash; for roles across Israel and Armenia.</p>
-            <p>With years of experience in overseas recruitment, visa guidance, documentation support and candidate assistance, our objective is simple: make overseas recruitment transparent, reliable and professionally managed, while supporting candidates at every stage of their journey.</p>
-            <p>We operate under a valid Recruitment Agency Licence, and every placement we facilitate is conducted within the framework of Indian recruitment law and the requirements of our partner countries.</p>
-        </div>
-    </section>
+    <section class="section bg-grey-100">
+        <div class="wrap">
+            <div class="grid gap-6 md:grid-cols-2">
+                <div class="card p-8 sm:p-10">
+                    <p class="eyebrow">Our mission</p>
+                    <p class="mt-4 font-display text-[1.35rem] font-bold leading-snug text-navy-900">To connect skilled professionals with global career opportunities through a transparent, ethical and well-supported process.</p>
+                </div>
+                <div class="card p-8 sm:p-10">
+                    <p class="eyebrow">Our vision</p>
+                    <p class="mt-4 font-display text-[1.35rem] font-bold leading-snug text-navy-900">To be the overseas recruitment consultancy in Kerala that candidates and their families trust first.</p>
+                </div>
+            </div>
 
-    <section class="py-20 lg:py-24 bg-[--color-grey-100]">
-        <div class="mx-auto max-w-7xl px-5 lg:px-8 grid md:grid-cols-3 gap-8">
-            <div class="bg-white rounded-2xl p-8 border border-[--color-grey-200]">
-                <span class="eyebrow">Mission</span>
-                <p class="text-[--color-navy-900] font-display font-semibold text-[17px] mt-3 leading-snug">To connect skilled Indian professionals with verified overseas employers through an honest, well-documented recruitment process.</p>
-            </div>
-            <div class="bg-white rounded-2xl p-8 border border-[--color-grey-200]">
-                <span class="eyebrow">Vision</span>
-                <p class="text-[--color-navy-900] font-display font-semibold text-[17px] mt-3 leading-snug">To be Kerala's most trusted name in overseas recruitment &mdash; known for transparency as much as for placements.</p>
-            </div>
-            <div class="bg-white rounded-2xl p-8 border border-[--color-grey-200]">
-                <span class="eyebrow">Values</span>
-                <p class="text-[--color-navy-900] font-display font-semibold text-[17px] mt-3 leading-snug">Ethics, accuracy and candidate wellbeing come before every placement number.</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="py-20 lg:py-28 bg-white">
-        <div class="mx-auto max-w-7xl px-5 lg:px-8">
-            <div class="max-w-xl mb-14">
-                <span class="eyebrow">Why Candidates Choose Us</span>
-                <h2 class="font-display font-bold text-[--color-navy-900] text-[30px] sm:text-[36px] mt-3">Built around the candidate, not just the placement</h2>
-            </div>
-            <div class="grid sm:grid-cols-2 gap-x-8 gap-y-10">
-                @foreach ([
-                    ['t' => 'Professional Team', 'd' => 'A dedicated team that handles registration, coordination and follow-up personally.'],
-                    ['t' => 'Transparent Recruitment', 'd' => 'No hidden charges. Every fee and process step is explained upfront.'],
-                    ['t' => 'Ethical Process', 'd' => 'We work only with verified employers and follow due legal process throughout.'],
-                    ['t' => 'Complete Documentation Support', 'd' => 'From PCC to apostille, we manage the paperwork so you do not have to chase it alone.'],
-                ] as $item)
-                    <div class="flex gap-4">
-                        <div class="w-9 h-9 rounded-full bg-[--color-navy-900] flex items-center justify-center shrink-0 mt-0.5">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </div>
-                        <div>
-                            <h3 class="font-display font-bold text-[--color-navy-900] text-[16.5px] mb-1">{{ $item['t'] }}</h3>
-                            <p class="text-[--color-ink-600] text-[14.5px] leading-relaxed">{{ $item['d'] }}</p>
-                        </div>
+            <div class="mt-14 max-w-2xl"><p class="eyebrow">Our values</p><h2 class="h-section mt-3">What we hold ourselves to</h2></div>
+            <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                @foreach ($site['values'] as $v)
+                    <div class="card card-hover p-7">
+                        <div class="icon-disc"><x-icon :name="$v['icon']" class="size-5" /></div>
+                        <h3 class="mt-5 font-display text-[1.05rem] font-bold">{{ $v['title'] }}</h3>
+                        <p class="mt-2 text-[0.88rem] leading-relaxed text-ink-600">{{ $v['text'] }}</p>
                     </div>
                 @endforeach
             </div>
         </div>
     </section>
 
-    <section class="py-16 bg-[--color-navy-900]">
-        <div class="mx-auto max-w-5xl px-5 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+    <section class="section bg-white">
+        <div class="wrap grid items-center gap-10 lg:grid-cols-2">
+            <img src="{{ asset('images/scene-airport.svg') }}" width="800" height="600" alt="Illustration of an aircraft departing at night" loading="lazy" class="aspect-[4/3] w-full rounded-3xl object-cover shadow-card">
             <div>
-                <h2 class="font-display font-bold text-white text-[22px] sm:text-[26px]">Ready to begin your registration?</h2>
-                <p class="text-white/60 text-[14.5px] mt-1">Speak to our team today &mdash; no obligation, no hidden fees.</p>
+                <p class="eyebrow">Visit us</p>
+                <h2 class="h-section mt-3">Talk to us in person</h2>
+                <p class="mt-4 text-[1rem] leading-relaxed text-ink-600">Before you commit to any agency, meet them. Our office is at {{ $site['address']['line'] }}, {{ $site['address']['region'] }}. Bring your passport and certificates and we will tell you honestly which openings suit you.</p>
+                <div class="mt-7 flex flex-wrap gap-3">
+                    <a href="{{ route('contact') }}" class="btn btn-gold">Get directions &amp; contact</a>
+                    <a href="tel:{{ $site['phones'][0]['tel'] }}" class="btn btn-outline">Call {{ $site['phones'][0]['display'] }}</a>
+                </div>
             </div>
-            <a href="{{ route('contact') }}" class="shrink-0 inline-flex items-center gap-2 rounded-full bg-[--color-gold-500] text-[--color-navy-950] font-semibold text-[14.5px] px-6 py-3.5 hover:bg-[--color-gold-400] transition">Contact Us</a>
         </div>
     </section>
+
+    <x-cta-band title="Ready to start your overseas career?" text="See what is open right now and apply in minutes.">
+        <a href="{{ route('vacancies') }}" class="btn btn-gold">Current Vacancies</a>
+    </x-cta-band>
 </x-layouts.app>

@@ -2,40 +2,52 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Vacancy extends Model
 {
-    use HasFactory;
-
     protected $fillable = [
-        'reference_code', 'country', 'country_code', 'title', 'category',
-        'summary', 'requirements', 'english_level', 'trc_assistance',
-        'status', 'sort_order',
+        'slug', 'reference_code', 'country', 'country_code', 'title', 'category',
+        'summary', 'description', 'responsibilities', 'requirements',
+        'english_level', 'trc_assistance', 'is_featured', 'status',
+        'sort_order', 'posted_at',
     ];
 
-    protected $casts = [
-        'trc_assistance' => 'boolean',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'responsibilities' => 'array',
+            'requirements' => 'array',
+            'trc_assistance' => 'boolean',
+            'is_featured' => 'boolean',
+            'posted_at' => 'datetime',
+        ];
+    }
 
-    public function enquiries()
+    public function enquiries(): HasMany
     {
         return $this->hasMany(Enquiry::class);
     }
 
-    public function scopeOpen($query)
+    public function scopeOpen(Builder $query): Builder
     {
         return $query->where('status', 'open')->orderBy('sort_order');
     }
 
-    /**
-     * Render the ISO country code as a flag emoji for lightweight, dependency-free icons.
-     */
-    public function getFlagEmojiAttribute(): string
+    public function isOpen(): bool
     {
-        return collect(str_split(strtoupper($this->country_code)))
-            ->map(fn ($c) => mb_chr(127397 + ord($c)))
-            ->implode('');
+        return $this->status === 'open';
+    }
+
+    /**
+     * Flag emoji generated from the ISO country code (no image dependency).
+     */
+    public function getFlagAttribute(): string
+    {
+        $code = strtoupper($this->country_code);
+
+        return mb_chr(127397 + ord($code[0])).mb_chr(127397 + ord($code[1]));
     }
 }

@@ -1,44 +1,61 @@
 @import "tailwindcss";
 
+/* Self-hosted fonts (bundled by Vite, no third-party requests) */
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/montserrat";
+@import "@fontsource/jetbrains-mono/500.css";
+
+@source "../views";
+
 @theme {
-  /* ---- Brand colour tokens (Deep Navy / Elegant Gold system) ---- */
+  /* Brand colour system: Deep Navy / White / Elegant Gold / Light Grey */
   --color-navy-950: #071228;
   --color-navy-900: #0b1e3d;
   --color-navy-800: #122a52;
   --color-navy-700: #1c3a6b;
+  --color-navy-600: #2c4f88;
+
   --color-gold-600: #a9821c;
   --color-gold-500: #c9a227;
   --color-gold-400: #e4c158;
+  --color-gold-200: #f0dc9f;
   --color-gold-100: #f7edcd;
+  --color-gold-50: #fbf6e4;
+
+  --color-grey-50: #f8f9fb;
   --color-grey-100: #f4f5f7;
   --color-grey-200: #e8eaee;
-  --color-ink-900: #1e2733;
-  --color-ink-600: #4a5563;
-  --color-ink-400: #64707d;
-  --color-stamp-green: #2f6f4e;
+  --color-grey-300: #d5d9e0;
 
-  /* ---- Type families ---- */
-  --font-display: "Montserrat", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --color-ink-900: #1e2733;
+  --color-ink-700: #364252;
+  --color-ink-600: #4a5563;
+  --color-ink-500: #5b6674;
+  --color-ink-400: #64707d;
+
+  --color-stamp: #2f6f4e;
+  --color-wa: #25d366;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Montserrat Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-card: 0 1px 2px rgb(11 30 61 / 0.05), 0 8px 24px -12px rgb(11 30 61 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(11 30 61 / 0.06), 0 18px 40px -16px rgb(11 30 61 / 0.25);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 88px;
   }
+
   body {
-    font-family: var(--font-body);
-    color: var(--color-ink-900);
-    background-color: #ffffff;
+    @apply bg-white font-sans text-ink-900 antialiased;
   }
-  h1, h2, h3, h4, h5, .font-display {
-    font-family: var(--font-display);
-    letter-spacing: -0.01em;
-  }
-  .font-mono-tag {
-    font-family: var(--font-mono);
-    letter-spacing: 0.04em;
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-navy-900;
   }
 
   ::selection {
@@ -49,68 +66,141 @@
   :focus-visible {
     outline: 2px solid var(--color-gold-500);
     outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  [x-cloak] {
+    display: none !important;
   }
 
   @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
     }
   }
 }
 
 @layer components {
-  /* Eyebrow label used above section headings - reads like a manifest/ticket label */
+  .wrap {
+    @apply mx-auto w-full max-w-7xl px-5 lg:px-8;
+  }
+
+  .section {
+    @apply py-20 lg:py-28;
+  }
+
+  /* Small label above headings, set like a ticket/manifest field */
   .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--color-gold-600);
+    @apply font-mono text-[0.72rem] font-medium uppercase tracking-[0.16em] text-gold-600;
+  }
+  .on-dark .eyebrow,
+  .eyebrow-light {
+    @apply text-gold-400;
   }
 
-  /* Signature component: boarding-pass style card used for vacancies & process steps */
-  .boarding-card {
-    position: relative;
-    background: #ffffff;
-    border: 1px solid var(--color-grey-200);
-    border-radius: 0.75rem;
-    overflow: hidden;
+  .h-section {
+    @apply font-display text-[1.9rem] font-bold leading-[1.15] sm:text-[2.3rem];
   }
-  .boarding-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 0.75rem;
-    box-shadow: 0 1px 2px rgba(11, 30, 61, 0.04);
-    pointer-events: none;
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[0.9rem] font-semibold leading-none transition duration-200;
   }
+  .btn-navy {
+    @apply bg-navy-900 text-white hover:bg-navy-700;
+  }
+  .btn-gold {
+    @apply bg-gold-500 text-navy-950 hover:bg-gold-400;
+  }
+  .btn-outline {
+    @apply border border-navy-900/20 bg-white text-navy-900 hover:border-navy-900 hover:bg-navy-900 hover:text-white;
+  }
+  .btn-outline-light {
+    @apply border border-white/30 text-white hover:bg-white/10;
+  }
+  .btn-wa {
+    @apply bg-wa text-white hover:brightness-95;
+  }
+
+  /* Cards */
+  .card {
+    @apply rounded-2xl border border-grey-200 bg-white shadow-card transition duration-300;
+  }
+  .card-hover:hover {
+    @apply -translate-y-1 border-gold-500/50 shadow-lift;
+  }
+
+  /* Boarding-pass motif: a ticket body and a dashed tear-off stub */
   .boarding-stub {
-    border-top: 1.5px dashed var(--color-grey-200);
-    position: relative;
-  }
-  .boarding-stub::before,
-  .boarding-stub::after {
-    content: "";
-    position: absolute;
-    top: -8px;
-    width: 16px;
-    height: 16px;
-    background: #ffffff;
-    border-radius: 9999px;
-    border: 1px solid var(--color-grey-200);
-  }
-  .boarding-stub::before { left: -8px; }
-  .boarding-stub::after { right: -8px; }
-
-  .stamp-ring {
-    border: 1.5px solid currentColor;
-    border-radius: 9999px;
+    @apply border-t-[1.5px] border-dashed border-grey-300;
   }
 
-  .route-dash {
-    stroke-dasharray: 6 7;
+  .icon-disc {
+    @apply flex size-11 shrink-0 items-center justify-center rounded-full bg-navy-900 text-gold-400;
   }
+
+  .field {
+    @apply w-full rounded-xl border border-grey-300 bg-white px-4 py-3 text-[0.95rem] text-ink-900 placeholder:text-ink-400 transition focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/25;
+  }
+  .field-label {
+    @apply mb-1.5 block text-[0.8rem] font-semibold text-ink-900;
+  }
+
+  .prose-legal {
+    @apply space-y-4 text-[0.95rem] leading-relaxed text-ink-600;
+  }
+  .prose-legal h2 {
+    @apply mt-10 text-[1.15rem] font-bold;
+  }
+  .prose-legal ul {
+    @apply list-disc space-y-1.5 pl-5;
+  }
+  .prose-legal a {
+    @apply font-medium text-navy-900 underline underline-offset-4 hover:text-gold-600;
+  }
+}
+
+/* Scroll reveal (only when JS is available) */
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+html.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* First-visit loading animation (shown once per browser session) */
+#preloader {
+  display: none;
+}
+html.preload #preloader {
+  display: flex;
+}
+#preloader.is-hiding {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+@keyframes fly {
+  0% { transform: translate(-26px, 14px) rotate(-8deg); opacity: 0; }
+  35% { opacity: 1; }
+  100% { transform: translate(26px, -14px) rotate(-8deg); opacity: 0; }
+}
+.preload-plane {
+  animation: fly 1.4s ease-in-out infinite;
+}
+@keyframes drift {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -26; }
+}
+.route-dash {
+  stroke-dasharray: 6 7;
+  animation: drift 2.4s linear infinite;
 }

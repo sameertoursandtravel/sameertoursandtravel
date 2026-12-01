@@ -1,19 +1,20 @@
-<x-layouts.app>
-    <x-slot:title>Disclaimer | Sameer Tours & Travels</x-slot:title>
-    <x-slot:description>Important disclaimer regarding vacancies, placements and third-party employer information.</x-slot:description>
+@php $site = config('site'); @endphp
+<x-layouts.app title="Disclaimer" description="Important disclaimer about overseas job vacancies and recruitment outcomes.">
+    <x-page-hero eyebrow="Legal" title="Disclaimer" lead="Last updated {{ $site['legal_updated'] }}" />
+    <section class="section bg-white">
+        <div class="wrap max-w-3xl">
+            <div class="prose-legal">
 
-    <section class="bg-[--color-navy-950] py-16">
-        <div class="mx-auto max-w-3xl px-5 lg:px-8 text-center">
-            <h1 class="font-display font-extrabold text-white text-[30px] sm:text-[38px]">Disclaimer</h1>
-        </div>
-    </section>
-
-    <section class="py-16 lg:py-20 bg-white">
-        <div class="mx-auto max-w-3xl px-5 lg:px-8 space-y-6 text-[--color-ink-600] text-[15px] leading-relaxed">
-            <p>Vacancy listings on this website are provided by Sameer Tours &amp; Travels based on information received from partner employers and are subject to change without prior notice. Positions may close once filled.</p>
-            <p>Sameer Tours &amp; Travels does not guarantee employment, visa approval, salary, or working conditions, as these are ultimately determined by the overseas employer and relevant government authorities.</p>
-            <p>All recruitment activity is conducted in accordance with RA Licence No. 4008/RAJ/PER/1000+/3/6216/2003. Candidates are encouraged to verify all information directly with our office before making any financial or travel commitments.</p>
-            <p>Testimonials and success stories reflect individual candidate experiences and are shared with consent; outcomes may vary between candidates.</p>
+<p>Information on this website is provided in good faith for general guidance.</p>
+<ul>
+<li>Registration with {{ $site["name"] }} does not guarantee a job, interview, visa or travel date.</li>
+<li>Vacancies are subject to employer requirements, selection, interview and visa approval, and may close at any time.</li>
+<li>Salary, benefits and working conditions are set by the employer and confirmed in the employment contract.</li>
+<li>Immigration and labour rules change. Always confirm current requirements with the official authorities.</li>
+<li>Our images are illustrations and do not depict specific employers or candidates.</li>
+</ul>
+<p><strong>Stay safe:</strong> verify any recruiting agent on the Government of India eMigrate portal, never pay without an official receipt, and be cautious of guaranteed-job promises. Our RA Licence No. is {{ $site["ra_licence"] }}.</p>
+            </div>
         </div>
     </section>
 </x-layouts.app>

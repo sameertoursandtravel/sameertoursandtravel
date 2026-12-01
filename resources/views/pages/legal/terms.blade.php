@@ -1,39 +1,29 @@
-<x-layouts.app>
-    <x-slot:title>Terms & Conditions | Sameer Tours & Travels</x-slot:title>
-    <x-slot:description>Terms and conditions for using the Sameer Tours & Travels website and recruitment services.</x-slot:description>
+@php $site = config('site'); @endphp
+<x-layouts.app title="Terms & Conditions" description="Terms and conditions for using the Sameer Tours & Travels website and services.">
+    <x-page-hero eyebrow="Legal" title="Terms & Conditions" lead="Last updated {{ $site['legal_updated'] }}" />
+    <section class="section bg-white">
+        <div class="wrap max-w-3xl">
+            <div class="prose-legal">
 
-    <section class="bg-[--color-navy-950] py-16">
-        <div class="mx-auto max-w-3xl px-5 lg:px-8 text-center">
-            <h1 class="font-display font-extrabold text-white text-[30px] sm:text-[38px]">Terms &amp; Conditions</h1>
-            <p class="text-white/50 text-[13px] mt-3 font-mono-tag">LAST UPDATED &mdash; {{ now()->format('d M Y') }}</p>
-        </div>
-    </section>
-
-    <section class="py-16 lg:py-20 bg-white">
-        <div class="mx-auto max-w-3xl px-5 lg:px-8 space-y-8 text-[--color-ink-600] text-[15px] leading-relaxed">
-            <div>
-                <h2 class="font-display font-bold text-[--color-navy-900] text-[19px] mb-2">1. About Us</h2>
-                <p>Sameer Tours &amp; Travels is a registered overseas recruitment and travel consultancy operating under RA Licence No. 4008/RAJ/PER/1000+/3/6216/2003, based at Statue, Trivandrum, Kerala, India.</p>
-            </div>
-            <div>
-                <h2 class="font-display font-bold text-[--color-navy-900] text-[19px] mb-2">2. No Guarantee of Placement or Earnings</h2>
-                <p>Registration or enquiry through this website does not guarantee a job offer, visa approval, or specific earnings. All placements are subject to employer selection, interview outcomes, and visa/immigration approval by the relevant authorities.</p>
-            </div>
-            <div>
-                <h2 class="font-display font-bold text-[--color-navy-900] text-[19px] mb-2">3. Candidate Responsibilities</h2>
-                <p>Candidates are responsible for providing accurate, truthful information and genuine documentation. Sameer Tours &amp; Travels reserves the right to withdraw a candidate's application if information provided is found to be false or misleading.</p>
-            </div>
-            <div>
-                <h2 class="font-display font-bold text-[--color-navy-900] text-[19px] mb-2">4. Fees</h2>
-                <p>Any applicable service fees will be communicated transparently before you proceed, in accordance with recruitment agency regulations. No undisclosed charges will be applied.</p>
-            </div>
-            <div>
-                <h2 class="font-display font-bold text-[--color-navy-900] text-[19px] mb-2">5. Website Use</h2>
-                <p>This website and its content are provided for informational purposes. Vacancy listings are updated periodically and may change or close without prior notice.</p>
-            </div>
-            <div>
-                <h2 class="font-display font-bold text-[--color-navy-900] text-[19px] mb-2">6. Governing Law</h2>
-                <p>These terms are governed by the laws of India, and any disputes are subject to the jurisdiction of the courts in Thiruvananthapuram, Kerala.</p>
+<p>By using this website you agree to these terms.</p>
+<h2>Our role</h2>
+<p>{{ $site["name"] }} is a licensed recruitment agency (RA Licence No. {{ $site["ra_licence"] }}) that assists candidates with overseas employment. We are not the employer. Selection, offers and employment terms are decided by the employer.</p>
+<h2>No guarantee</h2>
+<p>We do not guarantee any job, visa, salary or travel outcome. Visas and work permits are decided by the authorities of the destination country.</p>
+<h2>Your responsibilities</h2>
+<ul>
+<li>Provide accurate and genuine information and documents.</li>
+<li>Respond to requests from our team in good time.</li>
+<li>Follow the laws of India and the destination country.</li>
+</ul>
+<h2>Vacancies</h2>
+<p>Vacancy listings are informational and may change or close without notice.</p>
+<h2>Limitation of liability</h2>
+<p>To the extent permitted by law, we are not liable for losses arising from employer decisions, visa refusals, delays by authorities or inaccurate documents supplied by the candidate.</p>
+<h2>Governing law</h2>
+<p>These terms are governed by the laws of India, with courts at Thiruvananthapuram, Kerala having jurisdiction.</p>
+<h2>Contact</h2>
+<p>Questions about these terms: <a href="mailto:{{ $site["emails"]["general"] }}">{{ $site["emails"]["general"] }}</a>.</p>
             </div>
         </div>
     </section>
